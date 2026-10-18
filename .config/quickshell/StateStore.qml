@@ -10,6 +10,7 @@ QtObject {
     property bool idleInhibited: false
     property bool crossHair: false
     property bool notificationCenterOpen: false
+    property bool isLocked: false
     property int messageCount: 0
     property list<QtObject> newMessages
     property list<QtObject> centerMessages
@@ -35,6 +36,7 @@ QtObject {
     onCrossHairChanged: saveTimer.restart()
     onNotificationCenterOpenChanged: saveTimer.restart()
     onMessageCountChanged: saveTimer.restart()
+    onIsLockedChanged: saveTimer.restart()
 
     function saveState() {
         var data = {
@@ -42,7 +44,8 @@ QtObject {
             "idleInhibited": idleInhibited,
             "crossHair": crossHair,
             "notificationCenterOpen": notificationCenterOpen,
-            "messageCount": messageCount
+            "messageCount": messageCount,
+            "isLocked": isLocked
         };
         var xhr = new XMLHttpRequest();
         // file:// URL für lokalen Dateizugriff
@@ -72,6 +75,7 @@ QtObject {
                 if (data.crossHair !== undefined) crossHair = data.crossHair;
                 if (data.notificationCenterOpen !== undefined) notificationCenterOpen = data.notificationCenterOpen;
                 if (data.messageCount !== undefined) messageCount = data.messageCount;
+                if (data.isLocked !== undefined) isLocked = data.isLocked;
                 
                 console.log("State erfolgreich geladen von:", saveFilePath);
             }

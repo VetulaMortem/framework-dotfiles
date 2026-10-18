@@ -8,17 +8,17 @@ function M.setup()
   local hi = vim.api.nvim_set_hl
 
 local p = {
-  bg        = "#0B1418",
-  bg_alt    = "#9FA6BB",          -- Nutzen oft ein dunkles Grau/Secondary Background
-  fg        = "#D0D7EE",
-  red       = "#5A6028",          -- Standard-Rot in Themes
-  orange    = "#1A6249",         -- Oder color3/color11 für Orange-Töne
-  yellow    = "#1A6249",          -- Standard-Gelb
-  blue      = "#9BA09C",          -- Standard-Blau
-  green     = "#1D6F6F",          -- Standard-Grün
-  magenta   = "#57826C",          -- Standard-Magenta / Purple
-  brown     = "#001018",  -- Falls du hier einen dunklen Erdton brauchst
-  comment   = "#7F869A",          -- Kommentare / Muted Text sind meistens color8 (bright black)
+  bg        = "#1B100B",
+  bg_alt    = "#4D2013",          -- Nutzen oft ein dunkles Grau/Secondary Background
+  fg        = "#CD8A77",
+  red       = "#242211",          -- Standard-Rot in Themes
+  orange    = "#7C7838",         -- Oder color3/color11 für Orange-Töne
+  yellow    = "#7C7838",          -- Standard-Gelb
+  blue      = "#5F1012",          -- Standard-Blau
+  green     = "#D22028",          -- Standard-Grün
+  magenta   = "#1A263F",          -- Standard-Magenta / Purple
+  brown     = "#1E0000",  -- Falls du hier einen dunklen Erdton brauchst
+  comment   = "#7F4738",          -- Kommentare / Muted Text sind meistens color8 (bright black)
 }
 
   -------------------------------------------------

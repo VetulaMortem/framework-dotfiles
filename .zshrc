@@ -131,3 +131,7 @@ alias archangel-sftp='sftp vetula@192.168.50.193'
 
 # Hermes Agent — ensure ~/.local/bin is on PATH
 export PATH="$HOME/.local/bin:$PATH"
+
+# Qwen Code PATH block begin
+export PATH='/home/vetula/.local/bin':$PATH
+# Qwen Code PATH block end

@@ -6,7 +6,6 @@ import Quickshell.Services.Pam
 import Quickshell.Io
 import ".."
 Scope {
-    property bool isLocked: false
     property bool isLocking: false
     component BackImage : Image {
 		id: background
@@ -49,7 +48,7 @@ Timer {
         interval: 400 // 2000 Millisekunden = 2 Sekunden
         repeat: false  // Läuft nur einmalig durch
         onTriggered: {
-		isLocked = !isLocked;
+		StateStore.isLocked = !StateStore.isLocked;
         }
     }
 Timer {
@@ -71,7 +70,7 @@ Timer {
     }
     WlSessionLock {
         id: sessionLock
-        locked: isLocked
+        locked: StateStore.isLocked
 
         surface: WlSessionLockSurface {
             LockContent {
@@ -207,7 +206,7 @@ Timer {
         target: "lockscreen"
 
         function lock(): void {
-		if(!isLocked){
+		if(!StateStore.isLocked){
 			isLocking = true;
 			delayTimer.restart();
 			delayTimer3.restart();

@@ -20,32 +20,35 @@ function()
 end)
 hl.bind(mainMod .. " + F1",hl.dsp.exec_cmd("systemctl --user start hyprsunset"))
 hl.bind(mainMod .. "+ SHIFT + F1",hl.dsp.exec_cmd("systemctl --user stop hyprsunset"))
-local mousestate = true
 hl.bind(mainMod .. " + F2",function()
 	mousestate = not mousestate
 	if mousestate then
-		hl.notification.create({ text = "Touchpad ON", timeout = 2000, icon = "ok" })
+		os.remove(touchpadStatusFile)
+		hl.notification.create({ text = "Touchscreen  ON", timeout = 2000, icon = "ok" })
 	else
 		hl.notification.create({ text = "Touchpad OFF", timeout = 2000, icon = "ok" })
+		local file = io.open(touchpadStatusFile,"w")
+		if file then
+			file:write("off")
+			file:close()
+		end
 	end
-	hl.device({
-		name = "pixa3854:00-093a:0274-touchpad",
-		enabled = mousestate,
-	})
+	setTouchpadState()
 end)
-local  touchstate = true
 hl.bind(mainMod .. " + F3",function()
 	touchstate = not touchstate
 	if touchstate then
-		hl.notification.create({ text = "Touchscreen  ON", timeout = 2000, icon = "ok" })
+		os.remove(touchscreentatusFile)
+		hl.notification.create({ text = "Touchpad ON", timeout = 2000, icon = "ok" })
 	else
 		hl.notification.create({ text = "Touchscreen OFF", timeout = 2000, icon = "ok" })
+		local file = io.open(touchscreentatusFile,"w")
+		if file then
+			file:write("off")
+			file:close()
+		end
 	end
-	hl.device({
-		name = "csw1322:00-3558:14fd",
-		enabled = touchstate,
-		transform = 0,
-	})
+	setTouchscreenState()
 end)
 hl.bind(mainMod .. " + CTRL + D" , hl.dsp.exec_cmd("hyprctl eval 'hl.config({debug = { overlay = true }})'"))
 hl.bind(mainMod .. " + CTRL + SHIFT + D" , hl.dsp.exec_cmd("hyprctl eval 'hl.config({debug = { overlay = false }})'"))

@@ -6,9 +6,9 @@ gradient = 1
 
 # Ein schöner Farbverlauf von dunkleren Akzenten zu helleren Highlights
 gradient_count = 6
-gradient_color_1 = '#9BA09C'
-gradient_color_2 = '#9FA6BB'
-gradient_color_3 = '#1D6F6F'
-gradient_color_4 = '#1A6249'
-gradient_color_5 = '#5A6028'
-gradient_color_6 = '#57826C'
+gradient_color_1 = '#5F1012'
+gradient_color_2 = '#4D2013'
+gradient_color_3 = '#D22028'
+gradient_color_4 = '#7C7838'
+gradient_color_5 = '#242211'
+gradient_color_6 = '#1A263F'
