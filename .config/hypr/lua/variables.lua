@@ -14,6 +14,13 @@ touchpadStatusFile = home .. ".config/hypr/mousepad.off"
 touchstate = true
 touchscreentatusFile = home .. ".config/hypr/touchscreen.off"
 
+function runGameModeScript(mode)
+    local script_path = home .. ".scripts/toggleGameMode.sh"
+    -- Befehl zusammenbauen (z. B. /home/vetula/.scripts/toggleGameMode.sh Gaming)
+    local command = script_path .. " " .. mode
+    -- Skript im Hintergrund ausführen
+    hl.exec_cmd(command)
+end
 function setTouchpadState()
 	local file = io.open(touchpadStatusFile,"r")
 	if file then

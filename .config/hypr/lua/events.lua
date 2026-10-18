@@ -22,38 +22,15 @@ hl.on("screenshare.state",function(active,type,display)
 	end
     end
 end)
-
---local function toggleWaybar(windowNr)
---	if windowNr < 1 then
---		hl.exec_cmd("pidof waybar || waybar -c " .. home .."/.config/waybar/config-eDP-1")
---	elseif windowNr > 1 then
---		hl.exec_cmd("pidof waybar || waybar -c " .. home .."/.config/waybar/config-eDP-1")
---	else
---		hl.exec_cmd("killall waybar")
---	end
---end
---
---hl.on("window.close",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.open",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.open_early",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.destroy",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.kill",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.active",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.update_rules",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
---hl.on("window.fullscreen",function()
---	toggleWaybar(hl.get_active_workspace().windows)
---end)
+hl.on("window.open",function(window)
+		--hl.notification.create({ text = "Window Opened:" .. window.class, timeout = 2000, icon = "ok" })
+		if window.class and window.class:match("^steam_app") then
+			runGameModeScript("gaming")
+		end
+end)
+hl.on("window.close",function(window)
+		--hl.notification.create({ text = "Window Closed:".. window.class, timeout = 2000, icon = "ok" })
+		if window.class and window.class:match("^steam_app") then
+			runGameModeScript("battery")
+		end
+end)
