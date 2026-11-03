@@ -135,3 +135,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # Qwen Code PATH block begin
 export PATH='/home/vetula/.local/bin':$PATH
 # Qwen Code PATH block end
+
+# opencode
+export PATH=/home/vetula/.opencode/bin:$PATH

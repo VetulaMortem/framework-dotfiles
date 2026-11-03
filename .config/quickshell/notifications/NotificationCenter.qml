@@ -14,6 +14,12 @@ Scope {
 	StateStore.newMessages = Array.from(StateStore.newMessages).filter(r => r !== rawMessage)
 	rawMessage.dismiss();
 	StateStore.centerMessages = Array.from(StateStore.centerMessages).filter(r => r !== rawMessage)
+	}
+    function deleteAllMessages() {
+    	for(var i = 0;i<StateStore.centerMessages.length;i++){
+		StateStore.centerMessages[i].dismiss();
+	}
+	StateStore.centerMessages = Array.from(StateStore.centerMessages).filter(r => r === "")
     }
     // Helferfunktion für schöne App-Namen (falls du sie hier auch brauchst)
     function getNiceAppName(rawName) {
@@ -105,9 +111,20 @@ Scope {
 				}
 			    }
 			}
+			Text {
+			    text: "🗑"
+			    color: Theme.text
+			    font.bold: true
+			    font.pixelSize: 12
+
+			    MouseArea {
+				anchors.fill: parent
+				onClicked: deleteAllMessages()
+			    }
+			}
 			// Schließen-Button oder "Alle löschen"
 			Text {
-			    text: "✕"
+			    text: ""
 			    color: Theme.text
 			    font.bold: true
 			    font.pixelSize: 14

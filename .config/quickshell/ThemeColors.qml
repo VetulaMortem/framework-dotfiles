@@ -2,14 +2,14 @@
 import QtQuick
 
 QtObject {
-    readonly property color background: "#1E0000"
-    readonly property color accent: "#7C7838"
-    readonly property color alternate: "#242211"
-    readonly property color border: "#1A263F"
-    readonly property color primary: "#D22028"
-    readonly property color primaryTransparent: "#B0D22028"
-    readonly property color secondary: "#5F1012"
-    readonly property color secondaryTransparent: "#B05F1012"
-    readonly property color text: "#AE6F5E"
-    readonly property color alternatetext: "#1E0000"
+	readonly property color background: "#BB2A39"
+	readonly property color accent: "#FE7446"
+	readonly property color alternate: "#282828"
+	readonly property color border: "#31342B"
+	readonly property color primary: "#5CBD88"
+	readonly property color primaryTransparent: "#B05CBD88"
+	readonly property color secondary: "#6167AD"
+	readonly property color secondaryTransparent: "#B06167AD"
+	readonly property color text: "#ffffff"
+	readonly property color alternatetext: "#000000"
 }

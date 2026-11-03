@@ -1,7 +1,8 @@
 #!/bin/bash
-running=$(systemctl --user status hypridle.service | grep "Active:.*running" | wc -l)
+service=$(systemctl --user status hypridle.service)
+running=$(echo "${service}" | grep "Active:.*running" -c)
 
-case $running in
+case ${running} in
 	0)
 		systemctl --user start hypridle.service
 		notify-send "Hypridle toggled on" -a "Hyprland"
@@ -10,4 +11,5 @@ case $running in
 		systemctl --user stop hypridle.service
 		notify-send "Hypridle toggled off" -a "Hyprland"
 		;;
+	*);;
 esac

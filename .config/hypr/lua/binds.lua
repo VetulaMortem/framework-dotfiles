@@ -24,7 +24,7 @@ hl.bind(mainMod .. " + F2",function()
 	mousestate = not mousestate
 	if mousestate then
 		os.remove(touchpadStatusFile)
-		hl.notification.create({ text = "Touchscreen  ON", timeout = 2000, icon = "ok" })
+		hl.notification.create({ text = "Touchpad ON", timeout = 2000, icon = "ok" })
 	else
 		hl.notification.create({ text = "Touchpad OFF", timeout = 2000, icon = "ok" })
 		local file = io.open(touchpadStatusFile,"w")
@@ -39,7 +39,7 @@ hl.bind(mainMod .. " + F3",function()
 	touchstate = not touchstate
 	if touchstate then
 		os.remove(touchscreentatusFile)
-		hl.notification.create({ text = "Touchpad ON", timeout = 2000, icon = "ok" })
+		hl.notification.create({ text = "Touchscreen  ON", timeout = 2000, icon = "ok" })
 	else
 		hl.notification.create({ text = "Touchscreen OFF", timeout = 2000, icon = "ok" })
 		local file = io.open(touchscreentatusFile,"w")
@@ -59,7 +59,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaperswitcher toggle
 hl.bind(mainMod .. " + ALT + 1" , hl.dsp.exec_cmd("hyprctl eval 'hl.config({cursor = {zoom_factor = 1.0}})'"))
 hl.bind(mainMod .. " + ALT + 2" , hl.dsp.exec_cmd("hyprctl eval 'hl.config({cursor = {zoom_factor = 2.0}})'"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(home .. ".scripts/logouthyprland.sh"), { locked = true })
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit)
+--hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
