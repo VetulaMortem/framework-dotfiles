@@ -7,20 +7,19 @@ function M.setup()
 
   local hi = vim.api.nvim_set_hl
 
-  local p = {
-    bg        = "#282828",
-    bg_alt    = "#31342B",
-    fg        = "#ffffff",
-    red       = "#BB2A39",
-    orange    = "#FE7446",
-    yellow    = "#ffb703",
-    blue      = "#6167AD",
-    green     = "#5CBD88",
-    magenta   = "#c44569",
-    brown     = "#5a3e36",
-    comment   = "#8a6d63",
-  }
-
+local p = {
+  bg        = "#121313",
+  bg_alt    = "#371F65",          -- Nutzen oft ein dunkles Grau/Secondary Background
+  fg        = "#A78FDC",
+  red       = "#8287B5",          -- Standard-Rot in Themes
+  orange    = "#678490",         -- Oder color3/color11 für Orange-Töne
+  yellow    = "#678490",          -- Standard-Gelb
+  blue      = "#5A6661",          -- Standard-Blau
+  green     = "#FB6A71",          -- Standard-Grün
+  magenta   = "#5D5E6B",          -- Standard-Magenta / Purple
+  brown     = "#3F4040",  -- Falls du hier einen dunklen Erdton brauchst
+  comment   = "#614A92",          -- Kommentare / Muted Text sind meistens color8 (bright black)
+}
 
   -------------------------------------------------
   -- Base UI

@@ -17,7 +17,11 @@ Scope {
 	}
     function deleteAllMessages() {
     	for(var i = 0;i<StateStore.centerMessages.length;i++){
-		StateStore.centerMessages[i].dismiss();
+		try{
+			StateStore.centerMessages[i].dismiss();
+		}
+		catch(e){
+		}
 	}
 	StateStore.centerMessages = Array.from(StateStore.centerMessages).filter(r => r === "")
     }
