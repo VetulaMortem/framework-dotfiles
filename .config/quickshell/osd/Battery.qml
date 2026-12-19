@@ -18,6 +18,7 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.namespace: "quickshell-osdCharge"
     // Das Fenster startet komplett unsichtbar
+    property bool isReload: true
     visible: false
 
     Timer {
@@ -38,12 +39,16 @@ Process {
             stdout: SplitParser {
 		    onRead: data => {
 			    getPlugstate.powerstate = data.trim()
-			if(data.trim() == 1 && getPlugstate.triggersleep != 1){
+			    if(osdCharge.isReload){
+				getPlugstate.triggersleep=1
+			    }
+			    if(data.trim() == 1 && getPlugstate.triggersleep != 1){
 				osdCharge.visible = true
 				hideTimer.start()
 				getPlugstate.triggersleep=1
 			}
 			else{
+				osdCharge.isReload=false
 				if(data.trim() == 0){
 					getPlugstate.triggersleep=0
 				}

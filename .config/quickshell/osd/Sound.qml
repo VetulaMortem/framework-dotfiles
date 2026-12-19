@@ -23,7 +23,7 @@ PanelWindow {
 
     property int volumeLevel: AudioStore.volumeLevel
     property bool isMuted: AudioStore.isMuted
-
+    property bool isReload: true
 
     visible: false
 
@@ -37,8 +37,13 @@ PanelWindow {
     }
 
     function triggerOSD() {
-        osdWindow.visible = true
-        hideTimer.restart()
+	if(osdWindow.isReload){
+		osdWindow.isReload=false
+	}
+	else{
+        	osdWindow.visible = true
+		hideTimer.restart()
+	}
     }
 
     // OSD bei Änderungen triggern

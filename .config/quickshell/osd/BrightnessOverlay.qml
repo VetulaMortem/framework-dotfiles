@@ -12,6 +12,7 @@ Scope {
     property int maxBrightness: 100
     property int currentBrightness: 0
     property bool isVisible: false 
+    property bool isReload: true
 
     // Timer zum Ausblenden nach 5 Sekunden
     Timer {
@@ -48,8 +49,13 @@ Scope {
                         // Wenn sich die Helligkeit geändert hat -> Overlay anzeigen & Timer neustarten
                         if (percent !== root.brightnessPercent) {
                             root.brightnessPercent = percent;
-                            root.isVisible = true;
-                            hideTimer.restart();
+			    if(root.isReload){
+				root.isReload = false;
+				}
+				else{
+				    root.isVisible = true;
+				    hideTimer.restart();
+				}
                         }
                     }
                 }
