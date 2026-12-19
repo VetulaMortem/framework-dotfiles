@@ -11,6 +11,7 @@ ShellRoot {
     Waybar {}
     Battery {}
     Sound {}
+    MprisOsd {}
     Wofi {}
     Statusinfo {}
     NotificationServer {}

@@ -3,6 +3,7 @@ singleton StateStore 1.0 StateStore.qml
 ThemeColors 1.0 ThemeColors.qml
 singleton Theme 1.0 Theme.qml
 Sound 1.0 osd/Sound.qml
+MprisOsd 1.0 osd/MprisOsd.qml
 Battery 1.0 osd/Battery.qml
 Statusinfo 1.0 osd/Statusinfo.qml
 Waybar 1.0 bar/Waybar.qml
