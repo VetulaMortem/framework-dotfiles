@@ -24,7 +24,7 @@ Process {
         // Nutzt die ID des aktiven Workspaces
         command: ["/home/vetula/.scripts/floatingcounter.sh", Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id.toString() : "1"]
         running: true
-        property int count: 0
+        property int count: 1
 
         stdout: SplitParser {
             onRead: data => {
